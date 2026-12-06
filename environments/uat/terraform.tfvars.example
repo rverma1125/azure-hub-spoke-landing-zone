@@ -1,0 +1,3 @@
+location          = "centralindia"
+hub_address_space = ["10.20.0.0/16"]
+environment       = "uat"
