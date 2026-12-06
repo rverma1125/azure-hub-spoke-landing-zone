@@ -1,4 +1,4 @@
-# Terraform state & cache
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
@@ -11,3 +11,4 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+tfplan

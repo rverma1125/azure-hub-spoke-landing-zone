@@ -1,3 +1,4 @@
-location          = "centralindia"
-hub_address_space = ["10.0.0.0/16"]
-environment       = "prod"
+location            = "centralindia"
+environment         = "prod"
+hub_resource_group  = "rg-hub-prod"
+hub_address_space   = ["10.20.0.0/16"]

@@ -1,44 +1,44 @@
-variable "location" {
-  description = "Primary Azure region"
-  type        = string
-  default     = "centralindia"
-}
-
-variable "hub_address_space" {
-  description = "Address space for Hub VNet (rg-hub)"
-  type        = list(string)
-  default     = ["10.0.0.0/16"]
+terraform {
+  required_version = ">= 1.9.0"
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+  }
 }
 
 resource "azurerm_resource_group" "hub" {
-  name     = "rg-hub"
+  name     = var.resource_group_name
   location = var.location
+  tags     = var.tags
 }
 
 resource "azurerm_virtual_network" "hub" {
-  name                = "hub-vnet"
+  name                = var.hub_vnet_name
+  address_space       = var.hub_address_space
   location            = azurerm_resource_group.hub.location
   resource_group_name = azurerm_resource_group.hub.name
-  address_space       = var.hub_address_space
+  tags                = var.tags
 }
 
 resource "azurerm_subnet" "firewall" {
   name                 = "AzureFirewallSubnet"
   resource_group_name  = azurerm_resource_group.hub.name
   virtual_network_name = azurerm_virtual_network.hub.name
-  address_prefixes     = ["10.0.1.0/26"]
+  address_prefixes     = [var.firewall_subnet_prefix]
 }
 
 resource "azurerm_subnet" "bastion" {
   name                 = "AzureBastionSubnet"
   resource_group_name  = azurerm_resource_group.hub.name
   virtual_network_name = azurerm_virtual_network.hub.name
-  address_prefixes     = ["10.0.2.0/26"]
+  address_prefixes     = [var.bastion_subnet_prefix]
 }
 
 resource "azurerm_subnet" "gateway" {
   name                 = "GatewaySubnet"
   resource_group_name  = azurerm_resource_group.hub.name
   virtual_network_name = azurerm_virtual_network.hub.name
-  address_prefixes     = ["10.0.3.0/27"]
+  address_prefixes     = [var.gateway_subnet_prefix]
 }

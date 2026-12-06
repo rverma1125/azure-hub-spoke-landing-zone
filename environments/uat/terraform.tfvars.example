@@ -1,3 +1,4 @@
-location          = "centralindia"
-hub_address_space = ["10.20.0.0/16"]
-environment       = "uat"
+location            = "centralindia"
+environment         = "uat"
+hub_resource_group  = "rg-hub-uat"
+hub_address_space   = ["10.10.0.0/16"]

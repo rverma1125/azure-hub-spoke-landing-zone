@@ -1,3 +1,9 @@
-location          = "centralindia"
-hub_address_space = ["10.10.0.0/16"]
-environment       = "dev"
+location            = "centralindia"
+environment         = "dev"
+hub_resource_group  = "rg-hub"
+hub_address_space   = ["10.0.0.0/16"]
+tags = {
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+  Owner       = "AXION_PLATFORM_ADMINISTRATORS"
+}
